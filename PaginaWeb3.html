@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Patria</title>
+
+<style>
+
+html{scroll-behavior:smooth;}
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f9f9f9;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(to right,#0a8f87,#18c4d8);
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+}
+
+/* NAV */
+.nav{
+    background:#222;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+}
+
+.nav a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.nav a:hover{
+    color:#00d1b2;
+}
+
+/* CARRUSEL */
+.carrusel{
+    position:relative;
+    height:70vh;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(60%);
+}
+
+.activo{opacity:1;}
+
+/* TEXTO */
+.texto{
+    position:absolute;
+    top:50%;
+    left:10%;
+    transform:translateY(-50%);
+    color:white;
+}
+
+/* BOTONES */
+.btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    padding:12px;
+    cursor:pointer;
+    border-radius:50%;
+}
+.izq{left:10px;}
+.der{right:10px;}
+
+/* SECCIONES */
+.seccion{
+    padding:60px;
+    text-align:center;
+}
+
+/* TARJETAS */
+.tarjetas{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.tarjeta{
+    width:260px;
+    margin:15px;
+    padding:25px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    text-decoration:none;
+    color:inherit;
+    display:block;
+    transition:0.3s;
+}
+
+.tarjeta:hover{
+    transform:scale(1.05);
+}
+
+/* INFO CARRERAS */
+.info{
+    background:white;
+    margin:30px auto;
+    max-width:800px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* VIDEO */
+.video{
+    text-align:center;
+    padding:50px;
+}
+
+.video video{
+    width:50%;
+    max-width:300px;
+    border-radius:20px;
+    display:block;
+    margin:auto;
+}
+
+.video video{width:80%;}
+
+
+/* FOOTER */
+.footer{
+    background:linear-gradient(to right,#003300,#0a8f87,#003300);
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .tarjetas{flex-direction:column;align-items:center;}
+    .nav a{display:block;margin:10px;}
+    .video video{width:95%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">Instituto Patria</div>
+
+<!-- NAV -->
+<div class="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="#carreras">Carreras</a>
+    <a href="#actividades">Actividades</a>
+</div>
+
+<!-- CARRUSEL -->
+<div class="carrusel" id="inicio">
+
+<div class="slide activo">
+<img src="D:\imagenes\WhatsApp Image 2026-05-05 at 8.41.19 AM.jpeg">
+<div class="texto"><h1>Educación Profesional</h1></div>
+</div>
+
+<div class="slide">
+<img src="D:\imagenes\Captura de pantalla 2026-04-29 203746.png">
+<div class="texto"><h1>Aprende con los Mejores</h1></div>
+</div>
+
+<div class="slide">
+<img src="D:\imagenes\WhatsApp Image 2026-05-05 at 8.41.19 AM (2).jpeg">
+<div class="texto"><h1>Construye tu futuro con nosotros</h1></div>
+</div>
+
+<div class="slide">
+<img src="D:\imagenes\WhatsApp Image 2026-05-05 at 8.41.20 AM (1).jpeg">
+<div class="texto"><h1>Graduate</h1></div>
+</div>
+
+
+<div class="btn izq" onclick="prev()">❮</div>
+<div class="btn der" onclick="next()">❯</div>
+
+</div>
+
+<!-- CARRERAS -->
+<div class="seccion" id="carreras">
+
+<h2>Carreras</h2>
+
+<div class="tarjetas">
+
+<a href="#info-informatica" class="tarjeta">
+<h3>Informática</h3>
+<p>Programación y tecnología.</p>
+</a>
+
+<a href="#info-contaduria" class="tarjeta">
+<h3>Contaduría</h3>
+<p>Finanzas y contabilidad.</p>
+</a>
+
+<a href="#info-mercadotecnia" class="tarjeta">
+<h3>Mercadotecnia</h3>
+<p>Publicidad y marketing.</p>
+</a>
+
+<a href="#info-bilingue" class="tarjeta">
+<h3>Asistente Bilingüe</h3>
+<p>Inglés y administración.</p>
+</a>
+
+<a href="#info-humanidades" class="tarjeta">
+<h3>Humanidades</h3>
+<p>Cultura y pensamiento.</p>
+</a>
+
+<a href="#info-administracion" class="tarjeta">
+<h3>Administración</h3>
+<p>Gestión empresarial.</p>
+</a>
+
+</div>
+
+</div>
+
+<!-- INFO CARRERAS -->
+
+<div class="info" id="info-informatica">
+<h2>Informática</h2>
+<p>Es una carrera que se enfoca en el uso, desarrollo y mantenimiento de sistemas informáticos, como programas, aplicaciones, redes y bases de datos.
+¿Qué se estudia?
+Durante la carrera aprenderás temas como:
+Programación (crear software y aplicaciones)
+Diseño de páginas web
+Manejo de bases de datos
+Redes de computadoras (internet, conexión entre equipos)
+Sistemas operativos (como Windows o Linux)
+Seguridad informática
+¿En qué puede trabajar un egresado?
+Al graduarte, puedes desempeñarte como:
+Programador o desarrollador de software
+Diseñador web
+Técnico en soporte de computadoras
+Administrador de redes
+Analista de sistemas
+</p>
+</div>
+
+<div class="info" id="info-contaduria">
+<h2>Contaduría</h2>
+<p>La Contaduría (o Contabilidad) es la carrera que se encarga de registrar, analizar e interpretar las finanzas de una empresa o persona. Básicamente, controla el dinero: cuánto entra, cuánto sale y cómo se administra.
+¿Qué se estudia?
+Durante la carrera aprenderás:
+Contabilidad general
+Estados financieros (balances, ingresos, gastos)
+Matemática financiera
+Auditoría
+Impuestos y leyes fiscales
+Administración
+Costos y presupuestos.
+Habilidades que desarrolla
+Un estudiante de contaduría necesita:
+Orden y organización
+Atención a los detalles
+Pensamiento lógico
+Responsabilidad
+Ética profesional.
+</p>
+</div>
+
+<div class="info" id="info-mercadotecnia">
+<h2>Mercadotecnia</h2>
+<p>La Mercadotecnia (o Marketing) es la carrera que estudia cómo promover, vender y posicionar productos o servicios en el mercado. Su objetivo principal es entender lo que necesitan los clientes y crear estrategias para satisfacerlos.¿Qué se estudia?
+En esta carrera aprenderás sobre:
+Estrategias de marketing
+Publicidad y propaganda
+Comportamiento del consumidor
+Investigación de mercados
+Ventas y negociación
+Redes sociales y marketing digital
+Gestión de marcas (branding).</p>
+</div>
+
+<div class="info" id="info-bilingue">
+<h2>Asistente Bilingüe</h2>
+<p>La carrera de Asistente Bilingüe forma profesionales capaces de comunicarse y trabajar en dos idiomas, generalmente español e inglés. Su función principal es apoyar en tareas administrativas, comunicación y atención a clientes en empresas nacionales e internacionales.En esta carrera aprenderás:
+Inglés avanzado (lectura, escritura y conversación)
+Redacción de documentos empresariales
+Atención al cliente
+Secretariado y administración
+Informática básica y herramientas de oficina
+Traducción y comunicación empresarial.Habilidades que desarrolla
+Un estudiante de esta carrera debe tener:
+Buena comunicación oral y escrita
+Dominio de idiomas (especialmente inglés)
+Organización y responsabilidad
+Atención al cliente
+Capacidad de trabajar bajo presión
+Actitud profesional.</p>
+</div>
+
+<div class="info" id="info-humanidades">
+<h2>Humanidades</h2> 
+<p>La carrera de Humanidades se enfoca en el estudio del ser humano, su cultura, pensamiento, historia, lenguaje y valores. Busca formar personas con una visión crítica, reflexiva y ética sobre la sociedad.¿Qué se estudia?
+En esta carrera puedes ver materias como:
+Historia universal y de Honduras
+Filosofía
+Literatura y lenguaje
+Sociología
+Psicología básica
+Ética y valores
+Ciencias sociales.</p>
+</div>
+
+<div class="info" id="info-administracion">
+<h2>Administración</h2>
+<p>La Administración de Empresas es la carrera que se encarga de planificar, organizar, dirigir y controlar recursos (como dinero, personal y materiales) dentro de una empresa u organización para que funcione de manera eficiente.¿Qué se estudia?
+En esta carrera aprenderás:
+Administración general
+Contabilidad básica y finanzas
+Recursos humanos
+Economía
+Marketing y ventas
+Planeación estratégica
+Gestión de proyectos
+Legislación empresarial.Habilidades que desarrolla
+Un estudiante de administración debe tener:
+Liderazgo
+Organización
+Toma de decisiones
+Trabajo en equipo
+Pensamiento estratégico
+Comunicación efectiva.</p>
+</div>
+
+<!-- ACTIVIDADES -->
+<div class="seccion" id="actividades">
+
+<h2>Actividades</h2>
+
+<div class="tarjetas">
+
+<div class="tarjeta">
+<h3>Ferias</h3>
+<p>Proyectos tecnológicos.</p>
+</div>
+
+<div class="tarjeta">
+<h3>Actos Cívicos</h3>
+<p>Eventos patrios.</p>
+</div>
+
+<div class="tarjeta">
+<h3>Festivales</h3>
+<p>Actividades recreativas.</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO -->
+<div class="video">
+<h2>Video Institucional</h2>
+
+<video controls autoplay muted loop>
+<source src="D:\Videos\WhatsApp Video 2026-05-07 at 7.09.10 PM.mp4#+=0,30"/controls Width="100" height="50">
+</video>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<h3>Instituto Patria La Lima</h3>
+<p>Educando con excelencia</p>
+<p>Lisdy Anahi George Molina | 12 BTP Informática | Matutina</p>
+<p>© 2026</p>
+</div>
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+let i=0;
+
+function next(){
+slides[i].classList.remove("activo");
+i=(i+1)%slides.length;
+slides[i].classList.add("activo");
+}
+
+function prev(){
+slides[i].classList.remove("activo");
+i=(i-1+slides.length)%slides.length;
+slides[i].classList.add("activo");
+}
+
+setInterval(next,4000);
+
+</script>
+
+</body>
+</html>
